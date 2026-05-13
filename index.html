@@ -1,483 +1,705 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="tech" data-mode="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Yellavu — Save Time on Your Business Accounts</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Lora:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
-  :root {
-    --bg: #050A14;
-    --bg2: #080F1E;
-    --bg3: #0B1628;
-    --cyan: #00E5FF;
-    --cyan-dim: rgba(0,229,255,0.12);
-    --cyan-glow: rgba(0,229,255,0.35);
-    --white: #F0F4FF;
-    --muted: #7A8BA8;
-    --border: rgba(0,229,255,0.15);
-    --card: rgba(11,22,40,0.85);
-    --green: #28CA41;
-  }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+/* ══════════════════════════════════════════
+   THEME 1 — TECH BLUE  (default / dark)
+══════════════════════════════════════════ */
+html[data-theme="tech"][data-mode="dark"] {
+  --bg:          #050A14;
+  --bg2:         #080F1E;
+  --bg3:         #0B1628;
+  --accent:      #00E5FF;
+  --accent-dim:  rgba(0,229,255,0.12);
+  --accent-glow: rgba(0,229,255,0.35);
+  --text:        #F0F4FF;
+  --muted:       #7A8BA8;
+  --border:      rgba(0,229,255,0.15);
+  --card:        rgba(11,22,40,0.85);
+  --nav-bg:      rgba(5,10,20,0.92);
+  --mobile-bg:   rgba(5,10,20,0.98);
+  --grid-line:   rgba(0,229,255,0.05);
+  --orb1:        rgba(0,229,255,0.08);
+  --orb2:        rgba(0,100,255,0.10);
+  --hover-tint:  rgba(0,229,255,0.04);
+  --featured-bg: rgba(0,229,255,0.07);
+  --placeholder: #3A4A60;
+  --copy-color:  #2A3A50;
+  --rule-line:   rgba(255,255,255,0.05);
+  --noise-op:    0.4;
+  --radius:      0px;
+  --head-font:   'Syne', sans-serif;
+}
 
-  body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
+/* THEME 1 — TECH BLUE  (light) */
+html[data-theme="tech"][data-mode="light"] {
+  --bg:          #EEF4FF;
+  --bg2:         #E0EAFF;
+  --bg3:         #D2DFFF;
+  --accent:      #0066BB;
+  --accent-dim:  rgba(0,102,187,0.10);
+  --accent-glow: rgba(0,102,187,0.30);
+  --text:        #040A1C;
+  --muted:       #4A5A80;
+  --border:      rgba(0,102,187,0.20);
+  --card:        rgba(218,232,255,0.90);
+  --nav-bg:      rgba(238,244,255,0.94);
+  --mobile-bg:   rgba(238,244,255,0.99);
+  --grid-line:   rgba(0,102,187,0.06);
+  --orb1:        rgba(0,102,187,0.07);
+  --orb2:        rgba(0,60,200,0.06);
+  --hover-tint:  rgba(0,102,187,0.06);
+  --featured-bg: rgba(0,102,187,0.08);
+  --placeholder: #8A9EC0;
+  --copy-color:  #7A8EAA;
+  --rule-line:   rgba(0,0,0,0.06);
+  --noise-op:    0.12;
+  --radius:      0px;
+  --head-font:   'Syne', sans-serif;
+}
 
-  body::before {
-    content: '';
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    opacity: 0.4;
-  }
+/* ══════════════════════════════════════════
+   THEME 2 — WARM GOLD  (dark)
+══════════════════════════════════════════ */
+html[data-theme="warm"][data-mode="dark"] {
+  --bg:          #0E0800;
+  --bg2:         #170D00;
+  --bg3:         #201300;
+  --accent:      #F5A623;
+  --accent-dim:  rgba(245,166,35,0.12);
+  --accent-glow: rgba(245,166,35,0.35);
+  --text:        #FFF8EC;
+  --muted:       #907848;
+  --border:      rgba(245,166,35,0.18);
+  --card:        rgba(30,18,0,0.88);
+  --nav-bg:      rgba(14,8,0,0.92);
+  --mobile-bg:   rgba(14,8,0,0.98);
+  --grid-line:   rgba(245,166,35,0.05);
+  --orb1:        rgba(245,166,35,0.08);
+  --orb2:        rgba(200,80,0,0.09);
+  --hover-tint:  rgba(245,166,35,0.05);
+  --featured-bg: rgba(245,166,35,0.08);
+  --placeholder: #604828;
+  --copy-color:  #503820;
+  --rule-line:   rgba(255,255,255,0.05);
+  --noise-op:    0.4;
+  --radius:      8px;
+  --head-font:   'Lora', serif;
+}
 
-  /* ─── NAV ─── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 5vw;
-    height: 72px;
-    background: rgba(5,10,20,0.92);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800; font-size: 1.6rem;
-    letter-spacing: -0.02em; color: var(--white); text-decoration: none;
-  }
-  .nav-logo span { color: var(--cyan); }
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a {
-    color: var(--muted); font-size: 0.88rem; text-decoration: none;
-    letter-spacing: 0.04em; text-transform: uppercase; font-weight: 400;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--cyan); }
-  .nav-cta {
-    background: var(--cyan); border: none;
-    color: var(--bg); padding: 0.6rem 1.5rem;
-    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
-    cursor: pointer; transition: opacity 0.2s; text-decoration: none;
-    border-radius: 2px;
-  }
-  .nav-cta:hover { opacity: 0.85; }
+/* THEME 2 — WARM GOLD  (light) */
+html[data-theme="warm"][data-mode="light"] {
+  --bg:          #FFFDF5;
+  --bg2:         #FFF8E4;
+  --bg3:         #FEF0C4;
+  --accent:      #B45309;
+  --accent-dim:  rgba(180,83,9,0.10);
+  --accent-glow: rgba(180,83,9,0.28);
+  --text:        #1A0C00;
+  --muted:       #7A5028;
+  --border:      rgba(180,83,9,0.20);
+  --card:        rgba(255,248,220,0.92);
+  --nav-bg:      rgba(255,253,245,0.94);
+  --mobile-bg:   rgba(255,253,245,0.99);
+  --grid-line:   rgba(180,83,9,0.05);
+  --orb1:        rgba(245,166,35,0.07);
+  --orb2:        rgba(200,80,0,0.06);
+  --hover-tint:  rgba(180,83,9,0.05);
+  --featured-bg: rgba(180,83,9,0.07);
+  --placeholder: #B09068;
+  --copy-color:  #A08058;
+  --rule-line:   rgba(0,0,0,0.06);
+  --noise-op:    0.12;
+  --radius:      8px;
+  --head-font:   'Lora', serif;
+}
 
-  /* hamburger */
-  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
-  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
-  .mobile-menu {
-    display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 99;
-    background: rgba(5,10,20,0.97); border-bottom: 1px solid var(--border);
-    padding: 1.5rem 5vw; flex-direction: column; gap: 1.25rem;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a {
-    color: var(--white); text-decoration: none; font-size: 1.05rem;
-    padding: 0.5rem 0; border-bottom: 1px solid var(--border);
-  }
-  .mobile-menu .mobile-cta {
-    background: var(--cyan); color: var(--bg); text-align: center;
-    padding: 0.75rem; font-weight: 700; border: none; margin-top: 0.5rem;
-  }
+/* ══════════════════════════════════════════
+   THEME 3 — FRESH GREEN  (dark)
+══════════════════════════════════════════ */
+html[data-theme="nature"][data-mode="dark"] {
+  --bg:          #021209;
+  --bg2:         #031A0D;
+  --bg3:         #042211;
+  --accent:      #10B981;
+  --accent-dim:  rgba(16,185,129,0.12);
+  --accent-glow: rgba(16,185,129,0.35);
+  --text:        #F0FFF8;
+  --muted:       #4A8A6A;
+  --border:      rgba(16,185,129,0.16);
+  --card:        rgba(4,34,17,0.88);
+  --nav-bg:      rgba(2,18,9,0.92);
+  --mobile-bg:   rgba(2,18,9,0.98);
+  --grid-line:   rgba(16,185,129,0.05);
+  --orb1:        rgba(16,185,129,0.08);
+  --orb2:        rgba(0,150,80,0.09);
+  --hover-tint:  rgba(16,185,129,0.04);
+  --featured-bg: rgba(16,185,129,0.08);
+  --placeholder: #2A5040;
+  --copy-color:  #2A4038;
+  --rule-line:   rgba(255,255,255,0.05);
+  --noise-op:    0.4;
+  --radius:      6px;
+  --head-font:   'DM Sans', sans-serif;
+}
 
-  /* ─── HERO ─── */
-  .hero {
-    position: relative; min-height: 100vh;
-    display: flex; align-items: center;
-    padding: 120px 5vw 80px; overflow: hidden;
-  }
-  .hero-grid {
-    position: absolute; inset: 0; z-index: 0;
-    background-image:
-      linear-gradient(rgba(0,229,255,0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,229,255,0.05) 1px, transparent 1px);
-    background-size: 60px 60px;
-    animation: gridMove 20s linear infinite;
-  }
-  @keyframes gridMove { 0% { transform: translateY(0); } 100% { transform: translateY(60px); } }
-  .orb { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
-  .orb-1 { width: 500px; height: 500px; background: rgba(0,229,255,0.08); top: -100px; left: -100px; animation: float1 12s ease-in-out infinite; }
-  .orb-2 { width: 400px; height: 400px; background: rgba(0,100,255,0.1); bottom: 0; right: 5%; animation: float2 15s ease-in-out infinite; }
-  @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px, 60px); } }
-  @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-30px, -50px); } }
+/* THEME 3 — FRESH GREEN  (light) */
+html[data-theme="nature"][data-mode="light"] {
+  --bg:          #F2FFF8;
+  --bg2:         #E0FFF0;
+  --bg3:         #C4FFE0;
+  --accent:      #047857;
+  --accent-dim:  rgba(4,120,87,0.10);
+  --accent-glow: rgba(4,120,87,0.28);
+  --text:        #021209;
+  --muted:       #2A6A4A;
+  --border:      rgba(4,120,87,0.20);
+  --card:        rgba(208,255,232,0.92);
+  --nav-bg:      rgba(242,255,248,0.94);
+  --mobile-bg:   rgba(242,255,248,0.99);
+  --grid-line:   rgba(4,120,87,0.05);
+  --orb1:        rgba(16,185,129,0.07);
+  --orb2:        rgba(0,150,80,0.06);
+  --hover-tint:  rgba(4,120,87,0.05);
+  --featured-bg: rgba(4,120,87,0.08);
+  --placeholder: #7AB89A;
+  --copy-color:  #6AA888;
+  --rule-line:   rgba(0,0,0,0.06);
+  --noise-op:    0.12;
+  --radius:      6px;
+  --head-font:   'DM Sans', sans-serif;
+}
 
-  .hero-content { position: relative; z-index: 2; max-width: 800px; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    border: 1px solid var(--border); background: var(--cyan-dim);
-    color: var(--cyan); font-size: 0.82rem;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 0.4rem 1rem; margin-bottom: 2rem;
-  }
-  .hero-badge::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--cyan); animation: pulse 1.8s ease-in-out infinite;
-  }
-  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(1.4); } }
+/* ══════════════════════════════════════════
+   GLOBAL RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
-  .hero h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.4rem, 5.5vw, 5rem);
-    font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1.5rem;
-  }
-  .hero h1 em { font-style: normal; color: var(--cyan); }
-  .hero-sub {
-    font-size: 1.2rem; color: var(--muted); max-width: 580px;
-    margin-bottom: 2.5rem; font-weight: 400; line-height: 1.8;
-  }
-  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--cyan); color: var(--bg);
-    padding: 1rem 2.4rem; font-family: 'Syne', sans-serif;
-    font-weight: 700; font-size: 1rem; letter-spacing: 0.02em;
-    text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
-    transition: transform 0.2s, box-shadow 0.2s; border-radius: 2px;
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px var(--cyan-glow); }
-  .btn-ghost {
-    background: transparent; border: 1px solid var(--border); color: var(--white);
-    padding: 1rem 2.4rem; font-family: 'Syne', sans-serif;
-    font-weight: 600; font-size: 1rem; letter-spacing: 0.02em;
-    text-decoration: none; transition: border-color 0.2s, color 0.2s; border-radius: 2px;
-  }
-  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+/* smooth theme transitions */
+.switching, .switching * {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease !important;
+}
 
-  .hero-stats {
-    position: absolute; bottom: 60px; right: 5vw; z-index: 2;
-    display: flex; gap: 2.5rem;
-  }
-  .stat { text-align: right; }
-  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--cyan); line-height: 1; }
-  .stat-label { font-size: 0.82rem; color: var(--muted); }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
 
-  /* ─── TRUST BAR ─── */
-  .trust-bar {
-    background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    padding: 1.2rem 5vw; display: flex; align-items: center; justify-content: center;
-    gap: 3rem; flex-wrap: wrap;
-  }
-  .trust-item {
-    display: flex; align-items: center; gap: 0.5rem;
-    font-size: 0.88rem; color: var(--muted);
-  }
-  .trust-item span { font-size: 1.1rem; }
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: var(--noise-op, 0.4);
+}
 
-  /* ─── SECTION BASE ─── */
-  section { padding: 90px 5vw; position: relative; }
-  .section-tag {
-    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--cyan); margin-bottom: 1rem;
-    display: flex; align-items: center; gap: 0.75rem;
-  }
-  .section-tag::before { content: ''; display: inline-block; width: 30px; height: 1px; background: var(--cyan); }
-  .section-title {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 800;
-    letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 1.25rem;
-  }
-  .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 520px; line-height: 1.8; }
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw; height: 72px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--head-font);
+  font-weight: 800; font-size: 1.6rem;
+  letter-spacing: -0.02em; color: var(--text); text-decoration: none;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--muted); font-size: 0.88rem; text-decoration: none;
+  letter-spacing: 0.04em; text-transform: uppercase; font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  background: var(--accent); border: none;
+  color: var(--bg); padding: 0.6rem 1.5rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; transition: opacity 0.2s; text-decoration: none;
+  border-radius: var(--radius);
+}
+.nav-cta:hover { opacity: 0.85; }
 
-  /* ─── PROBLEM BANNER ─── */
-  .problem {
-    background: var(--bg3);
-    padding: 70px 5vw;
-  }
-  .problem-inner { max-width: 900px; margin: 0 auto; text-align: center; }
-  .problem h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 800;
-    line-height: 1.25; margin-bottom: 1.5rem;
-  }
-  .problem h2 em { font-style: normal; color: var(--cyan); }
-  .problem p { font-size: 1.1rem; color: var(--muted); margin-bottom: 2.5rem; }
-  .pain-points {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem; text-align: left;
-  }
-  .pain-card {
-    background: var(--card); border: 1px solid var(--border);
-    padding: 1.25rem 1.5rem; border-radius: 4px;
-  }
-  .pain-card .pain-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
-  .pain-card p { font-size: 0.92rem; color: var(--muted); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--text); transition: all 0.3s; }
+.mobile-menu {
+  display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 99;
+  background: var(--mobile-bg); border-bottom: 1px solid var(--border);
+  padding: 1.5rem 5vw; flex-direction: column; gap: 1.25rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--text); text-decoration: none; font-size: 1.05rem;
+  padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+}
+.mobile-menu .mobile-cta {
+  background: var(--accent); color: var(--bg); text-align: center;
+  padding: 0.75rem; font-weight: 700; margin-top: 0.5rem;
+  border-radius: var(--radius);
+}
 
-  /* ─── SERVICES ─── */
-  .services { background: var(--bg2); }
-  .services-header {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    margin-bottom: 3.5rem; flex-wrap: wrap; gap: 2rem;
-  }
-  .services-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1px; background: var(--border);
-  }
-  .service-card {
-    background: var(--card); padding: 2.5rem; position: relative;
-    overflow: hidden; transition: background 0.3s; cursor: default;
-  }
-  .service-card:hover { background: rgba(0,229,255,0.04); }
-  .service-card:hover .service-icon { color: var(--cyan); transform: scale(1.1); }
-  .service-card::after {
-    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-    height: 2px; background: linear-gradient(90deg, var(--cyan), transparent);
-    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
-  }
-  .service-card:hover::after { transform: scaleX(1); }
-  .service-icon { font-size: 2.2rem; margin-bottom: 1.25rem; transition: transform 0.3s, color 0.3s; color: var(--muted); }
-  .service-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; margin-bottom: 0.6rem; }
-  .service-desc { font-size: 0.93rem; color: var(--muted); line-height: 1.75; }
-  .service-example {
-    margin-top: 1rem; padding: 0.75rem 1rem;
-    background: var(--cyan-dim); border-left: 2px solid var(--cyan);
-    font-size: 0.82rem; color: var(--cyan);
-  }
-  .service-example strong { display: block; margin-bottom: 0.2rem; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; }
+/* ─── HERO ─── */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 5vw 80px; overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove { 0% { transform: translateY(0); } 100% { transform: translateY(60px); } }
 
-  /* ─── BEFORE / AFTER ─── */
-  .why { background: var(--bg); }
-  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; margin-top: 4rem; }
-  .why-left .big-text {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(1.4rem, 2.8vw, 2.2rem); font-weight: 700; line-height: 1.4; margin-bottom: 2rem;
-  }
-  .why-left .big-text em { font-style: normal; color: var(--cyan); }
-  .points { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
-  .point {
-    display: flex; gap: 1rem; align-items: flex-start;
-    padding: 1.25rem; border: 1px solid var(--border); background: var(--card); transition: border-color 0.2s;
-  }
-  .point:hover { border-color: var(--cyan); }
-  .point-icon {
-    width: 38px; height: 38px; flex-shrink: 0; background: var(--cyan-dim);
-    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-    color: var(--cyan); font-size: 1.1rem;
-  }
-  .point-text strong { display: block; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.98rem; margin-bottom: 0.25rem; }
-  .point-text span { font-size: 0.9rem; color: var(--muted); }
+.orb { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
+.orb-1 { width: 500px; height: 500px; background: var(--orb1); top: -100px; left: -100px; animation: float1 12s ease-in-out infinite; }
+.orb-2 { width: 400px; height: 400px; background: var(--orb2); bottom: 0; right: 5%; animation: float2 15s ease-in-out infinite; }
+@keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,60px); } }
+@keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-30px,-50px); } }
 
-  /* before-after panel */
-  .before-after {
-    background: var(--bg3); border: 1px solid var(--border); padding: 2rem;
-  }
-  .ba-title {
-    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
-    margin-bottom: 1.5rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase;
-  }
-  .ba-row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-    border: 1px solid var(--border); margin-bottom: 0.75rem; overflow: hidden;
-  }
-  .ba-before, .ba-after { padding: 0.9rem 1.1rem; }
-  .ba-before {
-    background: rgba(255,80,80,0.06); border-right: 1px solid var(--border);
-  }
-  .ba-after { background: rgba(40,202,65,0.06); }
-  .ba-label {
-    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
-    margin-bottom: 0.35rem; font-weight: 700;
-  }
-  .ba-before .ba-label { color: #FF6060; }
-  .ba-after .ba-label { color: var(--green); }
-  .ba-text { font-size: 0.88rem; color: var(--white); }
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border: 1px solid var(--border); background: var(--accent-dim);
+  color: var(--accent); font-size: 0.82rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.4rem 1rem; margin-bottom: 2rem;
+  border-radius: var(--radius);
+}
+.hero-badge::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(1.4); } }
 
-  /* ─── PROCESS ─── */
-  .process { background: var(--bg2); }
-  .steps {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0; margin-top: 4rem; position: relative;
-  }
-  .steps::before {
-    content: ''; position: absolute; top: 28px; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
-  }
-  .step { padding: 0 1.5rem 2rem; text-align: center; position: relative; }
-  .step-num {
-    width: 56px; height: 56px; border: 1px solid var(--border); background: var(--bg);
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 1.25rem; font-family: 'Syne', sans-serif;
-    font-size: 0.85rem; font-weight: 700; color: var(--cyan); position: relative; z-index: 1;
-    transition: background 0.2s, border-color 0.2s;
-  }
-  .step:hover .step-num { background: var(--cyan-dim); border-color: var(--cyan); }
-  .step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
-  .step-desc { font-size: 0.87rem; color: var(--muted); }
+.hero h1 {
+  font-family: var(--head-font);
+  font-size: clamp(2.4rem, 5.5vw, 5rem);
+  font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-sub {
+  font-size: 1.2rem; color: var(--muted); max-width: 580px;
+  margin-bottom: 2.5rem; font-weight: 400; line-height: 1.8;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent); color: var(--bg);
+  padding: 1rem 2.4rem; font-family: var(--head-font);
+  font-weight: 700; font-size: 1rem; letter-spacing: 0.02em;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+  transition: transform 0.2s, box-shadow 0.2s; border-radius: var(--radius);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px var(--accent-glow); }
+.btn-ghost {
+  background: transparent; border: 1px solid var(--border); color: var(--text);
+  padding: 1rem 2.4rem; font-family: var(--head-font);
+  font-weight: 600; font-size: 1rem;
+  text-decoration: none; transition: border-color 0.2s, color 0.2s; border-radius: var(--radius);
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* ─── PRICING ─── */
-  .pricing { background: var(--bg3); }
-  .pricing-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 1px; background: var(--border); margin-top: 4rem;
-  }
-  .price-card {
-    background: var(--card); padding: 2.5rem 2rem;
-    position: relative; transition: background 0.3s;
-  }
-  .price-card.featured { background: rgba(0,229,255,0.06); }
-  .price-card.featured::before {
-    content: 'MOST POPULAR';
-    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    background: var(--cyan); color: var(--bg);
-    font-size: 0.65rem; letter-spacing: 0.12em; font-weight: 700; padding: 0.25rem 1rem;
-  }
-  .price-tier { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
-  .price-amount { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--white); line-height: 1; margin-bottom: 0.25rem; }
-  .price-amount span { font-size: 1rem; color: var(--muted); font-weight: 400; }
-  .price-for { font-size: 0.9rem; color: var(--cyan); margin-bottom: 0.5rem; font-weight: 500; }
-  .price-desc { font-size: 0.87rem; color: var(--muted); margin-bottom: 2rem; }
-  .price-features { list-style: none; margin-bottom: 2rem; }
-  .price-features li {
-    padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
-    font-size: 0.9rem; display: flex; align-items: flex-start; gap: 0.6rem;
-  }
-  .price-features li::before { content: '✓'; color: var(--green); font-size: 0.85rem; margin-top: 0.1rem; flex-shrink: 0; }
-  .price-btn {
-    width: 100%; padding: 0.9rem; background: transparent;
-    border: 1px solid var(--border); color: var(--white);
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
-    letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s; text-transform: uppercase;
-    border-radius: 2px;
-  }
-  .price-btn:hover, .price-card.featured .price-btn { background: var(--cyan); border-color: var(--cyan); color: var(--bg); }
+.hero-stats {
+  position: absolute; bottom: 60px; right: 5vw; z-index: 2;
+  display: flex; gap: 2.5rem;
+}
+.stat { text-align: right; }
+.stat-num { font-family: var(--head-font); font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.stat-label { font-size: 0.82rem; color: var(--muted); }
 
-  /* ─── FAQ ─── */
-  .faq { background: var(--bg); }
-  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin-top: 3.5rem; }
-  .faq-item {
-    background: var(--card); padding: 1.75rem 2rem;
-    cursor: pointer; transition: background 0.2s;
-  }
-  .faq-item:hover { background: rgba(0,229,255,0.04); }
-  .faq-q {
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
-    margin-bottom: 0.75rem; display: flex; justify-content: space-between; gap: 1rem;
-  }
-  .faq-q .toggle { color: var(--cyan); font-size: 1.2rem; flex-shrink: 0; transition: transform 0.3s; }
-  .faq-item.open .faq-q .toggle { transform: rotate(45deg); }
-  .faq-a { font-size: 0.92rem; color: var(--muted); display: none; line-height: 1.75; }
-  .faq-item.open .faq-a { display: block; }
+/* ─── TRUST BAR ─── */
+.trust-bar {
+  background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 1.2rem 5vw; display: flex; align-items: center; justify-content: center;
+  gap: 3rem; flex-wrap: wrap;
+}
+.trust-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--muted); }
+.trust-item span { font-size: 1.1rem; }
 
-  /* ─── TESTIMONIALS ─── */
-  .testimonials { background: var(--bg2); }
-  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 3.5rem; }
-  .testi-card {
-    background: var(--bg3); border: 1px solid var(--border); padding: 2rem;
-    position: relative;
-  }
-  .testi-card::before {
-    content: '"'; position: absolute; top: 1rem; right: 1.5rem;
-    font-family: 'Syne', sans-serif; font-size: 4rem; color: var(--cyan-dim); line-height: 1;
-  }
-  .testi-text { font-size: 0.95rem; color: var(--white); line-height: 1.8; margin-bottom: 1.25rem; }
-  .testi-author { display: flex; align-items: center; gap: 0.75rem; }
-  .testi-avatar {
-    width: 40px; height: 40px; border-radius: 50%; background: var(--cyan-dim);
-    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif; font-weight: 700; color: var(--cyan); font-size: 0.9rem;
-  }
-  .testi-name { font-weight: 600; font-size: 0.9rem; }
-  .testi-role { font-size: 0.78rem; color: var(--muted); }
+/* ─── SECTION BASE ─── */
+section { padding: 90px 5vw; position: relative; }
+.section-tag {
+  font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.section-tag::before { content: ''; display: inline-block; width: 30px; height: 1px; background: var(--accent); }
+.section-title {
+  font-family: var(--head-font);
+  font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.25rem;
+}
+.section-sub { color: var(--muted); font-size: 1.05rem; max-width: 520px; line-height: 1.8; }
 
-  /* ─── CONTACT ─── */
-  .contact { background: var(--bg); text-align: center; padding: 100px 5vw; }
-  .contact-inner { max-width: 660px; margin: 0 auto; }
-  .contact h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 800; line-height: 1.15;
-    letter-spacing: -0.03em; margin-bottom: 1rem;
-  }
-  .contact h2 em { font-style: normal; color: var(--cyan); }
-  .contact > .contact-inner > p { color: var(--muted); font-size: 1.08rem; margin-bottom: 2.5rem; line-height: 1.8; }
-  .contact-form { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-  .form-group label { font-size: 0.82rem; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
-  .form-group input, .form-group textarea, .form-group select {
-    background: var(--card); border: 1px solid var(--border); color: var(--white);
-    padding: 0.9rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
-    outline: none; transition: border-color 0.2s; resize: none; border-radius: 2px;
-  }
-  .form-group input::placeholder, .form-group textarea::placeholder { color: #3A4A60; }
-  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--cyan); }
-  .form-group select option { background: var(--bg); }
-  .form-submit {
-    background: var(--cyan); color: var(--bg); border: none; padding: 1.1rem 2.5rem;
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
-    letter-spacing: 0.04em; cursor: pointer; transition: opacity 0.2s, transform 0.2s;
-    align-self: flex-start; border-radius: 2px;
-  }
-  .form-submit:hover { opacity: 0.85; transform: translateY(-2px); }
+/* ─── PROBLEM ─── */
+.problem { background: var(--bg3); padding: 70px 5vw; }
+.problem-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.problem h2 {
+  font-family: var(--head-font);
+  font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 800;
+  line-height: 1.25; margin-bottom: 1.5rem;
+}
+.problem h2 em { font-style: normal; color: var(--accent); }
+.problem p { font-size: 1.1rem; color: var(--muted); margin-bottom: 2.5rem; }
+.pain-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; text-align: left; }
+.pain-card {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 1.25rem 1.5rem; border-radius: var(--radius);
+}
+.pain-card .pain-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.pain-card p { font-size: 0.92rem; color: var(--muted); }
 
-  .whatsapp-link {
-    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
-    color: var(--green); font-size: 1rem; text-decoration: none; margin-top: 1.5rem;
-    font-weight: 500;
-  }
-  .whatsapp-link:hover { text-decoration: underline; }
+/* ─── SERVICES ─── */
+.services { background: var(--bg2); }
+.services-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 3.5rem; flex-wrap: wrap; gap: 2rem;
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1px; background: var(--border);
+}
+.service-card {
+  background: var(--card); padding: 2.5rem; position: relative;
+  overflow: hidden; transition: background 0.25s; cursor: default;
+  border-radius: 0;
+}
+.service-card:hover { background: var(--hover-tint); }
+.service-card:hover .service-icon { color: var(--accent); transform: scale(1.1); }
+.service-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.service-card:hover::after { transform: scaleX(1); }
+.service-icon { font-size: 2.2rem; margin-bottom: 1.25rem; transition: transform 0.3s, color 0.3s; color: var(--muted); }
+.service-title { font-family: var(--head-font); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.6rem; }
+.service-desc { font-size: 0.93rem; color: var(--muted); line-height: 1.75; }
+.service-example {
+  margin-top: 1rem; padding: 0.75rem 1rem;
+  background: var(--accent-dim); border-left: 2px solid var(--accent);
+  font-size: 0.82rem; color: var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.service-example strong { display: block; margin-bottom: 0.2rem; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
 
-  /* ─── FLOATING WHATSAPP ─── */
-  .wa-float {
-    position: fixed; bottom: 28px; right: 28px; z-index: 200;
-    background: #25D366; color: #fff;
-    width: 58px; height: 58px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.6rem; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.55); }
-  .wa-tooltip {
-    position: absolute; right: 70px; top: 50%; transform: translateY(-50%);
-    background: #25D366; color: #fff; font-size: 0.8rem; font-weight: 600;
-    padding: 0.3rem 0.8rem; border-radius: 4px; white-space: nowrap;
-    opacity: 0; pointer-events: none; transition: opacity 0.2s;
-  }
-  .wa-float:hover .wa-tooltip { opacity: 1; }
+/* ─── WHY / BEFORE-AFTER ─── */
+.why { background: var(--bg); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; margin-top: 4rem; }
+.why-left .big-text {
+  font-family: var(--head-font);
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem); font-weight: 700; line-height: 1.4; margin-bottom: 2rem;
+}
+.why-left .big-text em { font-style: normal; color: var(--accent); }
+.points { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+.point {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1.25rem; border: 1px solid var(--border); background: var(--card);
+  transition: border-color 0.2s; border-radius: var(--radius);
+}
+.point:hover { border-color: var(--accent); }
+.point-icon {
+  width: 38px; height: 38px; flex-shrink: 0; background: var(--accent-dim);
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  color: var(--accent); font-size: 1.1rem; border-radius: calc(var(--radius) / 2);
+}
+.point-text strong { display: block; font-family: var(--head-font); font-weight: 700; font-size: 0.98rem; margin-bottom: 0.25rem; }
+.point-text span { font-size: 0.9rem; color: var(--muted); }
 
-  /* ─── FOOTER ─── */
-  footer {
-    background: var(--bg2); border-top: 1px solid var(--border);
-    padding: 3rem 5vw; display: flex;
-    justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
-  }
-  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--white); }
-  .footer-logo span { color: var(--cyan); }
-  .footer-tagline { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
-  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
-  .footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-  .footer-links a:hover { color: var(--cyan); }
-  .footer-copy { font-size: 0.78rem; color: #2A3A50; }
+.before-after {
+  background: var(--bg3); border: 1px solid var(--border); padding: 2rem;
+  border-radius: var(--radius);
+}
+.ba-title {
+  font-family: var(--head-font); font-size: 0.85rem; font-weight: 700;
+  margin-bottom: 1.5rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.ba-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border); margin-bottom: 0.65rem; overflow: hidden;
+  border-radius: calc(var(--radius) / 2);
+}
+.ba-before, .ba-after { padding: 0.85rem 1rem; }
+.ba-before { background: rgba(255,70,70,0.06); border-right: 1px solid var(--border); }
+.ba-after  { background: rgba(30,200,100,0.07); }
+.ba-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; font-weight: 700; }
+.ba-before .ba-label { color: #FF6060; }
+.ba-after  .ba-label { color: #28CA41; }
+.ba-text { font-size: 0.87rem; color: var(--text); }
 
-  /* ─── ANIMATIONS ─── */
-  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .fade-up.visible { opacity: 1; transform: translateY(0); }
+/* ─── PROCESS ─── */
+.process { background: var(--bg2); }
+.steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0; margin-top: 4rem; position: relative;
+}
+.steps::before {
+  content: ''; position: absolute; top: 28px; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+}
+.step { padding: 0 1.5rem 2rem; text-align: center; position: relative; }
+.step-num {
+  width: 56px; height: 56px; border: 1px solid var(--border); background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.25rem; font-family: var(--head-font);
+  font-size: 0.85rem; font-weight: 700; color: var(--accent); position: relative; z-index: 1;
+  transition: background 0.2s, border-color 0.2s;
+  border-radius: var(--radius);
+}
+.step:hover .step-num { background: var(--accent-dim); border-color: var(--accent); }
+.step-title { font-family: var(--head-font); font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+.step-desc { font-size: 0.87rem; color: var(--muted); }
 
-  /* ─── RESPONSIVE ─── */
-  @media (max-width: 900px) {
-    .nav-links { display: none; }
-    .nav-cta { display: none; }
-    .hamburger { display: flex; }
-    .why-grid { grid-template-columns: 1fr; }
-    .pricing-grid { grid-template-columns: 1fr; }
-    .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
-    .form-row { grid-template-columns: 1fr; }
-    .faq-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 600px) {
-    .hero h1 { font-size: 2.2rem; }
-    footer { flex-direction: column; text-align: center; }
-    .footer-links { justify-content: center; }
-    .trust-bar { gap: 1.5rem; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    .steps::before { display: none; }
-  }
+/* ─── PRICING ─── */
+.pricing { background: var(--bg3); }
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--border); margin-top: 4rem;
+  border-radius: var(--radius); overflow: hidden;
+}
+.price-card { background: var(--card); padding: 2.5rem 2rem; position: relative; }
+.price-card.featured { background: var(--featured-bg); }
+.price-card.featured::before {
+  content: 'MOST POPULAR';
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: var(--bg);
+  font-size: 0.65rem; letter-spacing: 0.12em; font-weight: 700; padding: 0.25rem 1rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.price-tier { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+.price-amount { font-family: var(--head-font); font-size: 2.4rem; font-weight: 800; color: var(--text); line-height: 1; margin-bottom: 0.25rem; }
+.price-amount span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+.price-for { font-size: 0.9rem; color: var(--accent); margin-bottom: 0.5rem; font-weight: 500; }
+.price-desc { font-size: 0.87rem; color: var(--muted); margin-bottom: 2rem; }
+.price-features { list-style: none; margin-bottom: 2rem; }
+.price-features li {
+  padding: 0.65rem 0; border-bottom: 1px solid var(--rule-line);
+  font-size: 0.9rem; display: flex; align-items: flex-start; gap: 0.6rem;
+}
+.price-features li::before { content: '✓'; color: #28CA41; font-size: 0.85rem; margin-top: 0.1rem; flex-shrink: 0; }
+.price-btn {
+  width: 100%; padding: 0.9rem; background: transparent;
+  border: 1px solid var(--border); color: var(--text);
+  font-family: var(--head-font); font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+  border-radius: var(--radius);
+}
+.price-btn:hover, .price-card.featured .price-btn {
+  background: var(--accent); border-color: var(--accent); color: var(--bg);
+}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials { background: var(--bg2); }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 3.5rem; }
+.testi-card {
+  background: var(--bg3); border: 1px solid var(--border); padding: 2rem;
+  position: relative; border-radius: var(--radius);
+}
+.testi-card::before {
+  content: '"'; position: absolute; top: 1rem; right: 1.5rem;
+  font-family: var(--head-font); font-size: 4rem; color: var(--accent-dim); line-height: 1;
+}
+.testi-text { font-size: 0.95rem; color: var(--text); line-height: 1.8; margin-bottom: 1.25rem; }
+.testi-author { display: flex; align-items: center; gap: 0.75rem; }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--accent-dim);
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  font-family: var(--head-font); font-weight: 700; color: var(--accent); font-size: 0.88rem;
+}
+.testi-name { font-weight: 600; font-size: 0.9rem; }
+.testi-role { font-size: 0.78rem; color: var(--muted); }
+
+/* ─── FAQ ─── */
+.faq { background: var(--bg); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin-top: 3.5rem; border-radius: var(--radius); overflow: hidden; }
+.faq-item { background: var(--card); padding: 1.75rem 2rem; cursor: pointer; transition: background 0.2s; }
+.faq-item:hover { background: var(--hover-tint); }
+.faq-q {
+  font-family: var(--head-font); font-weight: 700; font-size: 0.98rem;
+  margin-bottom: 0.75rem; display: flex; justify-content: space-between; gap: 1rem;
+}
+.faq-q .toggle { color: var(--accent); font-size: 1.2rem; flex-shrink: 0; transition: transform 0.3s; }
+.faq-item.open .faq-q .toggle { transform: rotate(45deg); }
+.faq-a { font-size: 0.92rem; color: var(--muted); display: none; line-height: 1.75; }
+.faq-item.open .faq-a { display: block; }
+
+/* ─── CONTACT ─── */
+.contact { background: var(--bg); text-align: center; padding: 100px 5vw; }
+.contact-inner { max-width: 660px; margin: 0 auto; }
+.contact h2 {
+  font-family: var(--head-font);
+  font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 800; line-height: 1.15;
+  letter-spacing: -0.02em; margin-bottom: 1rem;
+}
+.contact h2 em { font-style: normal; color: var(--accent); }
+.contact > .contact-inner > p { color: var(--muted); font-size: 1.08rem; margin-bottom: 2.5rem; line-height: 1.8; }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label { font-size: 0.82rem; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+.form-group input, .form-group textarea, .form-group select {
+  background: var(--card); border: 1px solid var(--border); color: var(--text);
+  padding: 0.9rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  outline: none; transition: border-color 0.2s; resize: none; border-radius: var(--radius);
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--placeholder); }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); }
+.form-group select option { background: var(--bg); }
+.form-submit {
+  background: var(--accent); color: var(--bg); border: none; padding: 1.1rem 2.5rem;
+  font-family: var(--head-font); font-weight: 700; font-size: 1rem;
+  letter-spacing: 0.04em; cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+  align-self: flex-start; border-radius: var(--radius);
+}
+.form-submit:hover { opacity: 0.85; transform: translateY(-2px); }
+.whatsapp-link {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  color: #28CA41; font-size: 1rem; text-decoration: none; margin-top: 1.5rem; font-weight: 500;
+}
+.whatsapp-link:hover { text-decoration: underline; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--bg2); border-top: 1px solid var(--border);
+  padding: 3rem 5vw; display: flex;
+  justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-logo { font-family: var(--head-font); font-weight: 800; font-size: 1.3rem; color: var(--text); }
+.footer-logo span { color: var(--accent); }
+.footer-tagline { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
+.footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+.footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-copy { font-size: 0.78rem; color: var(--copy-color); }
+
+/* ─── FLOATING WA ─── */
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 200;
+  background: #25D366; color: #fff;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.55); }
+.wa-tooltip {
+  position: absolute; right: 68px; top: 50%; transform: translateY(-50%);
+  background: #25D366; color: #fff; font-size: 0.8rem; font-weight: 600;
+  padding: 0.3rem 0.8rem; border-radius: 4px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.wa-float:hover .wa-tooltip { opacity: 1; }
+
+/* ══════════════════════════════════════════
+   THEME SWITCHER PANEL
+══════════════════════════════════════════ */
+.ts-launcher {
+  position: fixed; bottom: 28px; left: 28px; z-index: 200;
+}
+.ts-fab {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--card); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.3rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: var(--text);
+}
+.ts-fab:hover { transform: scale(1.08); }
+.ts-fab.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+.ts-panel {
+  position: absolute; bottom: 68px; left: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  min-width: 220px;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.4);
+  border-radius: var(--radius);
+  display: none;
+  animation: slideUp 0.2s ease;
+}
+@keyframes slideUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.ts-launcher.open .ts-panel { display: block; }
+
+.ts-label {
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.65rem; font-weight: 600;
+}
+.ts-label:not(:first-child) { margin-top: 1rem; }
+
+.ts-themes { display: flex; flex-direction: column; gap: 0.4rem; }
+.ts-theme {
+  display: flex; align-items: center; gap: 0.7rem;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text); padding: 0.5rem 0.8rem; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  transition: all 0.18s; text-align: left; width: 100%;
+  border-radius: var(--radius);
+}
+.ts-theme:hover { border-color: var(--accent); color: var(--accent); }
+.ts-theme.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+.ts-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.ts-dot-tech   { background: #00E5FF; }
+.ts-dot-warm   { background: #F5A623; }
+.ts-dot-nature { background: #10B981; }
+
+.ts-divider { height: 1px; background: var(--border); margin: 0.9rem 0; }
+
+.ts-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.ts-mode {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); padding: 0.5rem; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+  transition: all 0.18s; border-radius: var(--radius);
+}
+.ts-mode:hover { border-color: var(--accent); color: var(--accent); }
+.ts-mode.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+
+/* ─── ANIMATIONS ─── */
+.fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .why-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+  .form-row { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.2rem; }
+  footer { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+  .trust-bar { gap: 1.5rem; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps::before { display: none; }
+}
 </style>
 </head>
 <body>
@@ -497,7 +719,6 @@
   </div>
 </nav>
 
-<!-- mobile menu -->
 <div class="mobile-menu" id="mobileMenu">
   <a href="#services" onclick="toggleMenu()">What We Do</a>
   <a href="#why" onclick="toggleMenu()">Why Us</a>
@@ -511,36 +732,19 @@
   <div class="hero-grid"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
-
   <div class="hero-content">
     <div class="hero-badge">✓ Trusted by 50+ Small Businesses Across India</div>
-    <h1>
-      Stop Wasting Hours<br/>
-      on <em>Business Accounts.</em><br/>
-      We Handle It For You.
-    </h1>
-    <p class="hero-sub">
-      We help small business owners — shops, agencies, clinics, traders — automatically track money, create monthly reports, and always know their profits. No tech knowledge needed.
-    </p>
+    <h1>Stop Wasting Hours<br/>on <em>Business Accounts.</em><br/>We Handle It For You.</h1>
+    <p class="hero-sub">We help small business owners — shops, agencies, clinics, traders — automatically track money, create monthly reports, and always know their profits. No tech knowledge needed.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">Book Free 30-Min Call →</a>
       <a href="#services" class="btn-ghost">See What We Do</a>
     </div>
   </div>
-
   <div class="hero-stats">
-    <div class="stat">
-      <div class="stat-num">10+</div>
-      <div class="stat-label">Hours Saved Per Week</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">5×</div>
-      <div class="stat-label">Faster Monthly Reports</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">₹0</div>
-      <div class="stat-label">Hidden Charges</div>
-    </div>
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Hours Saved Per Week</div></div>
+    <div class="stat"><div class="stat-num">5×</div><div class="stat-label">Faster Monthly Reports</div></div>
+    <div class="stat"><div class="stat-num">₹0</div><div class="stat-label">Hidden Charges</div></div>
   </div>
 </section>
 
@@ -559,22 +763,10 @@
     <h2>Running a business is hard enough.<br/>Your <em>accounts should not</em> add to the stress.</h2>
     <p>Many small business owners spend hours every week on paperwork, Excel sheets, and chasing numbers — instead of growing the business. Sound familiar?</p>
     <div class="pain-points">
-      <div class="pain-card">
-        <div class="pain-icon">😤</div>
-        <p>"I don't know if I'm actually making a profit after all expenses."</p>
-      </div>
-      <div class="pain-card">
-        <div class="pain-icon">📋</div>
-        <p>"Every month-end I spend 3 days fixing Excel sheets manually."</p>
-      </div>
-      <div class="pain-card">
-        <div class="pain-icon">💸</div>
-        <p>"I have no idea where my money is going until it's too late."</p>
-      </div>
-      <div class="pain-card">
-        <div class="pain-icon">😰</div>
-        <p>"My accountant gives me reports but I don't understand them."</p>
-      </div>
+      <div class="pain-card"><div class="pain-icon">😤</div><p>"I don't know if I'm actually making a profit after all expenses."</p></div>
+      <div class="pain-card"><div class="pain-icon">📋</div><p>"Every month-end I spend 3 days fixing Excel sheets manually."</p></div>
+      <div class="pain-card"><div class="pain-icon">💸</div><p>"I have no idea where my money is going until it's too late."</p></div>
+      <div class="pain-card"><div class="pain-icon">😰</div><p>"My accountant gives me reports but I don't understand them."</p></div>
     </div>
   </div>
 </section>
@@ -588,61 +780,42 @@
     </div>
     <p class="section-sub">No jargon. No tech degree needed. We set everything up and hand it over to you — fully working.</p>
   </div>
-
   <div class="services-grid fade-up">
     <div class="service-card">
       <div class="service-icon">⚡</div>
       <div class="service-title">Automatic Monthly Reports</div>
       <p class="service-desc">Your sales, expenses, and profit report gets created automatically — every month — without you touching a single spreadsheet.</p>
-      <div class="service-example">
-        <strong>Example</strong>
-        Instead of spending 3 days making your month-end report, it arrives in your email automatically on the 1st of every month.
-      </div>
+      <div class="service-example"><strong>Example</strong>Instead of spending 3 days making your month-end report, it arrives in your email automatically on the 1st of every month.</div>
     </div>
     <div class="service-card">
       <div class="service-icon">📊</div>
       <div class="service-title">Live Business Dashboard</div>
       <p class="service-desc">See your sales, cash in hand, dues, and profit — all on one simple screen on your phone or laptop. Updated in real time.</p>
-      <div class="service-example">
-        <strong>Example</strong>
-        Open your phone and instantly see: "This month sales ₹4.2L, expenses ₹2.8L, profit ₹1.4L."
-      </div>
+      <div class="service-example"><strong>Example</strong>Open your phone and instantly see: "This month sales ₹4.2L, expenses ₹2.8L, profit ₹1.4L."</div>
     </div>
     <div class="service-card">
       <div class="service-icon">🤖</div>
       <div class="service-title">Ask Questions, Get Instant Answers</div>
       <p class="service-desc">A smart assistant that answers your finance questions in plain language — like asking a trusted accountant who is always available.</p>
-      <div class="service-example">
-        <strong>Example</strong>
-        You type "Which product made the most money last month?" and get the answer in seconds.
-      </div>
+      <div class="service-example"><strong>Example</strong>You type "Which product made the most money last month?" and get the answer in seconds.</div>
     </div>
     <div class="service-card">
       <div class="service-icon">🗂️</div>
       <div class="service-title">Clean Up Your Data</div>
       <p class="service-desc">We take your messy Excel files, old registers, or Tally exports and turn them into clean, organized records you can actually use.</p>
-      <div class="service-example">
-        <strong>Example</strong>
-        You give us 3 years of mixed data files. We return one clean file with all records sorted, matched, and error-free.
-      </div>
+      <div class="service-example"><strong>Example</strong>You give us 3 years of mixed data files. We return one clean file with all records sorted, matched, and error-free.</div>
     </div>
     <div class="service-card">
       <div class="service-icon">🎯</div>
       <div class="service-title">Expert Advice — In Simple Words</div>
       <p class="service-desc">Not sure how to grow your business or cut costs? We look at your numbers and explain exactly what is working and what isn't.</p>
-      <div class="service-example">
-        <strong>Example</strong>
-        "Your delivery costs went up 40% — here are 3 things you can do this month to fix it."
-      </div>
+      <div class="service-example"><strong>Example</strong>"Your delivery costs went up 40% — here are 3 things you can do this month to fix it."</div>
     </div>
     <div class="service-card">
       <div class="service-icon">🎓</div>
       <div class="service-title">Train Your Team</div>
       <p class="service-desc">We teach you and your staff to use modern tools — Power BI, Excel shortcuts, basic reporting — in easy, step-by-step sessions.</p>
-      <div class="service-example">
-        <strong>Example</strong>
-        Your accounts staff learns how to make a sales report in 10 minutes instead of 2 hours.
-      </div>
+      <div class="service-example"><strong>Example</strong>Your accounts staff learns how to make a sales report in 10 minutes instead of 2 hours.</div>
     </div>
   </div>
 </section>
@@ -650,94 +823,45 @@
 <!-- ── WHY ── -->
 <section class="why" id="why">
   <div class="section-tag fade-up">Before vs After Yellavu</div>
-
   <div class="why-grid">
     <div class="why-left fade-up">
-      <p class="big-text">
-        We don't just <em>hand you software.</em><br/>
-        We fix the actual problem<br/>and make sure it stays fixed.
-      </p>
+      <p class="big-text">We don't just <em>hand you software.</em><br/>We fix the actual problem<br/>and make sure it stays fixed.</p>
       <ul class="points">
         <li class="point">
           <span class="point-icon">🤝</span>
-          <div class="point-text">
-            <strong>We talk your language</strong>
-            <span>No tech jargon. We explain everything in simple terms and make sure you understand what we've built.</span>
-          </div>
+          <div class="point-text"><strong>We talk your language</strong><span>No tech jargon. We explain everything in simple terms and make sure you understand what we've built.</span></div>
         </li>
         <li class="point">
           <span class="point-icon">⚙️</span>
-          <div class="point-text">
-            <strong>One team does everything</strong>
-            <span>Reports, dashboards, automation, training — all from one partner. No juggling multiple vendors.</span>
-          </div>
+          <div class="point-text"><strong>One team does everything</strong><span>Reports, dashboards, automation, training — all from one partner. No juggling multiple vendors.</span></div>
         </li>
         <li class="point">
           <span class="point-icon">🚀</span>
-          <div class="point-text">
-            <strong>Fast results, no red tape</strong>
-            <span>Most projects done in 1–2 weeks. You deal directly with our team — no delays, no middlemen.</span>
-          </div>
+          <div class="point-text"><strong>Fast results, no red tape</strong><span>Most projects done in 1–2 weeks. You deal directly with our team — no delays, no middlemen.</span></div>
         </li>
       </ul>
     </div>
-
     <div class="before-after fade-up">
       <div class="ba-title">Real changes our clients see</div>
-
       <div class="ba-row">
-        <div class="ba-before">
-          <div class="ba-label">Before</div>
-          <div class="ba-text">3–5 days to close month-end accounts</div>
-        </div>
-        <div class="ba-after">
-          <div class="ba-label">After</div>
-          <div class="ba-text">Done automatically in under 4 hours</div>
-        </div>
+        <div class="ba-before"><div class="ba-label">Before</div><div class="ba-text">3–5 days to close month-end accounts</div></div>
+        <div class="ba-after"><div class="ba-label">After</div><div class="ba-text">Done automatically in under 4 hours</div></div>
       </div>
-
       <div class="ba-row">
-        <div class="ba-before">
-          <div class="ba-label">Before</div>
-          <div class="ba-text">Errors in Excel every month, corrections take days</div>
-        </div>
-        <div class="ba-after">
-          <div class="ba-label">After</div>
-          <div class="ba-text">Automated checks catch all errors instantly</div>
-        </div>
+        <div class="ba-before"><div class="ba-label">Before</div><div class="ba-text">Errors in Excel every month, corrections take days</div></div>
+        <div class="ba-after"><div class="ba-label">After</div><div class="ba-text">Automated checks catch all errors instantly</div></div>
       </div>
-
       <div class="ba-row">
-        <div class="ba-before">
-          <div class="ba-label">Before</div>
-          <div class="ba-text">"I don't know my actual profit until month end"</div>
-        </div>
-        <div class="ba-after">
-          <div class="ba-label">After</div>
-          <div class="ba-text">Live dashboard shows profit updated every day</div>
-        </div>
+        <div class="ba-before"><div class="ba-label">Before</div><div class="ba-text">"I don't know my actual profit until month end"</div></div>
+        <div class="ba-after"><div class="ba-label">After</div><div class="ba-text">Live dashboard shows profit updated every day</div></div>
       </div>
-
       <div class="ba-row">
-        <div class="ba-before">
-          <div class="ba-label">Before</div>
-          <div class="ba-text">Owner spending 10+ hours/week on number crunching</div>
-        </div>
-        <div class="ba-after">
-          <div class="ba-label">After</div>
-          <div class="ba-text">Less than 30 minutes reviewing automated reports</div>
-        </div>
+        <div class="ba-before"><div class="ba-label">Before</div><div class="ba-text">Owner spending 10+ hours/week on number crunching</div></div>
+        <div class="ba-after"><div class="ba-label">After</div><div class="ba-text">Less than 30 minutes reviewing automated reports</div></div>
       </div>
-
       <div class="ba-row">
-        <div class="ba-before">
-          <div class="ba-label">Before</div>
-          <div class="ba-text">Cash surprises — money runs out unexpectedly</div>
-        </div>
-        <div class="ba-after">
-          <div class="ba-label">After</div>
-          <div class="ba-text">30-day cash forecast always visible on screen</div>
-        </div>
+        <div class="ba-before"><div class="ba-label">Before</div><div class="ba-text">Cash surprises — money runs out unexpectedly</div></div>
+        <div class="ba-after"><div class="ba-label">After</div><div class="ba-text">30-day cash forecast always visible on screen</div></div>
       </div>
     </div>
   </div>
@@ -749,38 +873,13 @@
     <div class="section-tag" style="justify-content:center">How It Works</div>
     <h2 class="section-title">From First Call to<br/>Working System — in 6 Simple Steps</h2>
   </div>
-
   <div class="steps fade-up">
-    <div class="step">
-      <div class="step-num">01</div>
-      <div class="step-title">Free Chat</div>
-      <p class="step-desc">Tell us about your business and what's taking up your time. No commitment needed.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <div class="step-title">We Check Your Setup</div>
-      <p class="step-desc">We look at how you currently manage accounts and find where time is being wasted.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <div class="step-title">Clear Plan & Price</div>
-      <p class="step-desc">We give you a simple plan with exact cost and timeline — no surprises, no hidden fees.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">04</div>
-      <div class="step-title">We Build It</div>
-      <p class="step-desc">Our team builds dashboards, automation, and reports using your real business data.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">05</div>
-      <div class="step-title">Handover & Training</div>
-      <p class="step-desc">We walk you and your team through everything until you feel comfortable. You own it all.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">06</div>
-      <div class="step-title">Ongoing Support</div>
-      <p class="step-desc">We're available on WhatsApp whenever you need help, updates, or new reports.</p>
-    </div>
+    <div class="step"><div class="step-num">01</div><div class="step-title">Free Chat</div><p class="step-desc">Tell us about your business and what's taking up your time. No commitment needed.</p></div>
+    <div class="step"><div class="step-num">02</div><div class="step-title">We Check Your Setup</div><p class="step-desc">We look at how you currently manage accounts and find where time is being wasted.</p></div>
+    <div class="step"><div class="step-num">03</div><div class="step-title">Clear Plan &amp; Price</div><p class="step-desc">We give you a simple plan with exact cost and timeline — no surprises, no hidden fees.</p></div>
+    <div class="step"><div class="step-num">04</div><div class="step-title">We Build It</div><p class="step-desc">Our team builds dashboards, automation, and reports using your real business data.</p></div>
+    <div class="step"><div class="step-num">05</div><div class="step-title">Handover &amp; Training</div><p class="step-desc">We walk you and your team through everything until you feel comfortable. You own it all.</p></div>
+    <div class="step"><div class="step-num">06</div><div class="step-title">Ongoing Support</div><p class="step-desc">We're available on WhatsApp whenever you need help, updates, or new reports.</p></div>
   </div>
 </section>
 
@@ -791,7 +890,6 @@
     <h2 class="section-title">Pay Only for What You Need</h2>
     <p class="section-sub" style="margin:0 auto">Clear prices, no hidden charges. We'll always tell you the full cost upfront.</p>
   </div>
-
   <div class="pricing-grid fade-up">
     <div class="price-card">
       <div class="price-tier">Starter</div>
@@ -807,7 +905,6 @@
       </ul>
       <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
     </div>
-
     <div class="price-card featured">
       <div class="price-tier">Growth</div>
       <div class="price-amount">₹75,000 <span>onwards</span></div>
@@ -823,7 +920,6 @@
       </ul>
       <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
     </div>
-
     <div class="price-card">
       <div class="price-tier">Monthly Partner</div>
       <div class="price-amount">₹25,000 <span>/month</span></div>
@@ -847,37 +943,18 @@
     <div class="section-tag" style="justify-content:center">Real Stories</div>
     <h2 class="section-title">What Business Owners Say</h2>
   </div>
-
   <div class="testi-grid fade-up">
     <div class="testi-card">
       <p class="testi-text">I used to spend every Sunday going through Excel sheets. Now my report comes to my phone automatically on the 1st. I didn't even know this was possible for a small business like mine.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">RK</div>
-        <div>
-          <div class="testi-name">Ramesh Kumar</div>
-          <div class="testi-role">Hardware Store Owner, Coimbatore</div>
-        </div>
-      </div>
+      <div class="testi-author"><div class="testi-avatar">RK</div><div><div class="testi-name">Ramesh Kumar</div><div class="testi-role">Hardware Store Owner, Coimbatore</div></div></div>
     </div>
     <div class="testi-card">
       <p class="testi-text">They cleaned up 3 years of our messy data and built a dashboard in just 10 days. Now I can see exactly which products are making money and which are not. Game changer.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">PS</div>
-        <div>
-          <div class="testi-name">Priya Subramanian</div>
-          <div class="testi-role">Clothing Boutique Owner, Chennai</div>
-        </div>
-      </div>
+      <div class="testi-author"><div class="testi-avatar">PS</div><div><div class="testi-name">Priya Subramanian</div><div class="testi-role">Clothing Boutique Owner, Chennai</div></div></div>
     </div>
     <div class="testi-card">
       <p class="testi-text">Our accountant was giving us reports we didn't understand. Yellavu built a simple dashboard and explained everything in plain Telugu. Now our whole family understands the business numbers.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">VR</div>
-        <div>
-          <div class="testi-name">Venkat Rao</div>
-          <div class="testi-role">Rice Mill Owner, Vijayawada</div>
-        </div>
-      </div>
+      <div class="testi-author"><div class="testi-avatar">VR</div><div><div class="testi-name">Venkat Rao</div><div class="testi-role">Rice Mill Owner, Vijayawada</div></div></div>
     </div>
   </div>
 </section>
@@ -888,40 +965,15 @@
     <div class="section-tag" style="justify-content:center">Questions &amp; Answers</div>
     <h2 class="section-title">Things People Ask Us</h2>
   </div>
-
   <div class="faq-grid fade-up">
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">Do I need to know computers or coding to use your service? <span class="toggle">+</span></div>
-      <div class="faq-a">Not at all. We build everything and hand it over ready to use. If you can open WhatsApp, you can use what we build. We also train you and your staff until you are comfortable.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">How long does it take to see results? <span class="toggle">+</span></div>
-      <div class="faq-a">Most projects are live within 1 to 2 weeks. For the Starter plan, you'll have your first automatic report within 7 days of us starting work.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">I only have old Excel files and paper registers. Is that okay? <span class="toggle">+</span></div>
-      <div class="faq-a">Yes, that is perfectly fine. We start from wherever you are — even handwritten registers. We digitize and organize everything before building your system.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">What if I'm a very small business — one shop or one person? <span class="toggle">+</span></div>
-      <div class="faq-a">Our Starter plan starts at ₹15,000 and is made exactly for small businesses. Many of our clients are single-owner shops and small teams. You don't need to be a large company.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">Will I own the dashboards and reports after the project? <span class="toggle">+</span></div>
-      <div class="faq-a">Yes, 100%. Everything we build belongs to you. We also give you full training and documentation so you can run it yourself without needing us every month (unless you want ongoing support).</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">Is my business data safe with you? <span class="toggle">+</span></div>
-      <div class="faq-a">Yes. We sign a confidentiality agreement before seeing any data. All files are stored securely and we never share your information with anyone.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">I use Tally / Busy / GST software. Can you connect with it? <span class="toggle">+</span></div>
-      <div class="faq-a">Yes, we work with Tally, Busy, and most accounting software used in India. We can pull data from these tools and build dashboards on top of them without changing your current workflow.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">How do I reach you if I have a problem? <span class="toggle">+</span></div>
-      <div class="faq-a">We provide direct WhatsApp support. No ticketing systems, no waiting in queues. You message us and we respond same day.</div>
-    </div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do I need to know computers or coding to use your service? <span class="toggle">+</span></div><div class="faq-a">Not at all. We build everything and hand it over ready to use. If you can open WhatsApp, you can use what we build. We also train you and your staff until you are comfortable.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How long does it take to see results? <span class="toggle">+</span></div><div class="faq-a">Most projects are live within 1 to 2 weeks. For the Starter plan, you'll have your first automatic report within 7 days of us starting work.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">I only have old Excel files and paper registers. Is that okay? <span class="toggle">+</span></div><div class="faq-a">Yes, that is perfectly fine. We start from wherever you are — even handwritten registers. We digitize and organize everything before building your system.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What if I'm a very small business — one shop or one person? <span class="toggle">+</span></div><div class="faq-a">Our Starter plan starts at ₹15,000 and is made exactly for small businesses. Many of our clients are single-owner shops and small teams. You don't need to be a large company.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Will I own the dashboards and reports after the project? <span class="toggle">+</span></div><div class="faq-a">Yes, 100%. Everything we build belongs to you. We also give you full training and documentation so you can run it yourself without needing us every month.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Is my business data safe with you? <span class="toggle">+</span></div><div class="faq-a">Yes. We sign a confidentiality agreement before seeing any data. All files are stored securely and we never share your information with anyone.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">I use Tally / Busy / GST software. Can you connect with it? <span class="toggle">+</span></div><div class="faq-a">Yes, we work with Tally, Busy, and most accounting software used in India. We can pull data from these tools and build dashboards on top of them without changing your current workflow.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How do I reach you if I have a problem? <span class="toggle">+</span></div><div class="faq-a">We provide direct WhatsApp support. No ticketing systems, no waiting in queues. You message us and we respond same day.</div></div>
   </div>
 </section>
 
@@ -930,27 +982,14 @@
   <div class="contact-inner fade-up">
     <h2>Ready to Save Time<br/>on Your <em>Business Accounts?</em></h2>
     <p>Book a free 30-minute call. We'll listen to your problems and tell you honestly how we can help — or if we can't. No sales pressure.</p>
-
     <form class="contact-form" onsubmit="handleSubmit(event)">
       <div class="form-row">
-        <div class="form-group">
-          <label>Your Name</label>
-          <input type="text" placeholder="Rahul Sharma" required />
-        </div>
-        <div class="form-group">
-          <label>Business Name (optional)</label>
-          <input type="text" placeholder="Sharma Hardware Store" />
-        </div>
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Rahul Sharma" required /></div>
+        <div class="form-group"><label>Business Name (optional)</label><input type="text" placeholder="Sharma Hardware Store" /></div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input type="tel" placeholder="+91 98765 43210" required />
-        </div>
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" placeholder="rahul@example.com" />
-        </div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" required /></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="rahul@example.com" /></div>
       </div>
       <div class="form-group">
         <label>What is your biggest problem right now?</label>
@@ -965,16 +1004,10 @@
           <option>Something else</option>
         </select>
       </div>
-      <div class="form-group">
-        <label>Tell us more (optional)</label>
-        <textarea rows="3" placeholder="e.g. I have a clothing shop and I spend every Sunday night doing accounts in Excel. I want to automate this..."></textarea>
-      </div>
+      <div class="form-group"><label>Tell us more (optional)</label><textarea rows="3" placeholder="e.g. I have a clothing shop and I spend every Sunday night doing accounts in Excel. I want to automate this..."></textarea></div>
       <button type="submit" class="form-submit">Send Message — We'll Reply Within 1 Hour →</button>
     </form>
-
-    <a href="https://wa.me/919876543210?text=Hi%20Yellavu%2C%20I%20want%20to%20know%20more%20about%20your%20services" class="whatsapp-link" target="_blank">
-      💬 Or WhatsApp us directly — we reply fast
-    </a>
+    <a href="https://wa.me/919876543210?text=Hi%20Yellavu%2C%20I%20want%20to%20know%20more%20about%20your%20services" class="whatsapp-link" target="_blank">💬 Or WhatsApp us directly — we reply fast</a>
   </div>
 </section>
 
@@ -992,36 +1025,60 @@
     <a href="#contact">Contact Us</a>
     <a href="https://linkedin.com" target="_blank">LinkedIn</a>
   </div>
-  <div class="footer-copy">© 2025 Yellavu. All rights reserved.</div>
+  <div class="footer-copy">© 2026 Yellavu. All rights reserved.</div>
 </footer>
 
 <!-- ── FLOATING WHATSAPP ── -->
 <a class="wa-float" href="https://wa.me/919876543210?text=Hi%20Yellavu%2C%20I%20want%20to%20know%20more%20about%20your%20services" target="_blank" aria-label="Chat on WhatsApp">
-  <span class="wa-tooltip">Chat with us!</span>
-  💬
+  <span class="wa-tooltip">Chat with us!</span>💬
 </a>
 
+<!-- ══ THEME SWITCHER ══ -->
+<div class="ts-launcher" id="tsLauncher">
+  <button class="ts-fab" id="tsFab" onclick="toggleTS()" title="Change theme &amp; mode" aria-label="Theme switcher">🎨</button>
+  <div class="ts-panel" id="tsPanel">
+    <div class="ts-label">Choose Style</div>
+    <div class="ts-themes">
+      <button class="ts-theme active" id="th-tech" onclick="setTheme('tech')">
+        <span class="ts-dot ts-dot-tech"></span> Tech Blue
+      </button>
+      <button class="ts-theme" id="th-warm" onclick="setTheme('warm')">
+        <span class="ts-dot ts-dot-warm"></span> Warm Gold
+      </button>
+      <button class="ts-theme" id="th-nature" onclick="setTheme('nature')">
+        <span class="ts-dot ts-dot-nature"></span> Fresh Green
+      </button>
+    </div>
+    <div class="ts-divider"></div>
+    <div class="ts-label">Mode</div>
+    <div class="ts-modes">
+      <button class="ts-mode active" id="md-dark" onclick="setMode('dark')">🌙 Dark</button>
+      <button class="ts-mode" id="md-light" onclick="setMode('light')">☀️ Light</button>
+    </div>
+  </div>
+</div>
+
 <script>
-  // Scroll animations
+  /* ── Scroll animations ── */
   const observer = new IntersectionObserver(
-    entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }),
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
     { threshold: 0.1 }
   );
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-  // Mobile menu
+  /* ── Mobile menu ── */
   function toggleMenu() {
     document.getElementById('mobileMenu').classList.toggle('open');
   }
 
-  // FAQ accordion
+  /* ── FAQ accordion ── */
   function toggleFaq(el) {
     const isOpen = el.classList.contains('open');
     document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
     if (!isOpen) el.classList.add('open');
   }
 
-  // Form submit
+  /* ── Form submit ── */
   function handleSubmit(e) {
     e.preventDefault();
     const btn = e.target.querySelector('.form-submit');
@@ -1036,16 +1093,69 @@
     }, 4000);
   }
 
-  // Active nav highlight on scroll
+  /* ── Active nav on scroll ── */
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
   window.addEventListener('scroll', () => {
     let current = '';
-    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) current = s.id; });
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
     navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : '';
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
     });
   });
+
+  /* ══════════════════════════════════════
+     THEME SWITCHER
+  ══════════════════════════════════════ */
+  let currentTheme = 'tech';
+  let currentMode  = 'dark';
+
+  function applyTheme(theme, mode) {
+    const html = document.documentElement;
+    html.classList.add('switching');
+    html.dataset.theme = theme;
+    html.dataset.mode  = mode;
+    setTimeout(() => html.classList.remove('switching'), 400);
+
+    /* update button states */
+    document.querySelectorAll('.ts-theme').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.ts-mode').forEach(b => b.classList.remove('active'));
+    const tBtn = document.getElementById('th-' + theme);
+    const mBtn = document.getElementById('md-' + mode);
+    if (tBtn) tBtn.classList.add('active');
+    if (mBtn) mBtn.classList.add('active');
+
+    currentTheme = theme;
+    currentMode  = mode;
+    localStorage.setItem('yv-theme', theme);
+    localStorage.setItem('yv-mode',  mode);
+  }
+
+  function setTheme(theme) { applyTheme(theme, currentMode); }
+  function setMode(mode)   { applyTheme(currentTheme, mode); }
+
+  function toggleTS() {
+    const launcher = document.getElementById('tsLauncher');
+    const fab      = document.getElementById('tsFab');
+    const open     = launcher.classList.toggle('open');
+    fab.classList.toggle('active', open);
+  }
+
+  /* close panel when clicking outside */
+  document.addEventListener('click', e => {
+    const launcher = document.getElementById('tsLauncher');
+    if (!launcher.contains(e.target)) {
+      launcher.classList.remove('open');
+      document.getElementById('tsFab').classList.remove('active');
+    }
+  });
+
+  /* restore saved preference */
+  (function init() {
+    const savedTheme = localStorage.getItem('yv-theme') || 'tech';
+    const savedMode  = localStorage.getItem('yv-mode')  || 'dark';
+    applyTheme(savedTheme, savedMode);
+  })();
 </script>
 </body>
 </html>
