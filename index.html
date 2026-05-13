@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yellavu — AI-Powered Finance Automation</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #050A14;
+    --bg2: #080F1E;
+    --bg3: #0B1628;
+    --cyan: #00E5FF;
+    --cyan-dim: rgba(0,229,255,0.12);
+    --cyan-glow: rgba(0,229,255,0.35);
+    --white: #F0F4FF;
+    --muted: #7A8BA8;
+    --border: rgba(0,229,255,0.15);
+    --card: rgba(11,22,40,0.85);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(5,10,20,0.75);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cyan); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted); font-size: 0.88rem; text-decoration: none;
+    letter-spacing: 0.04em; text-transform: uppercase; font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    padding: 0.5rem 1.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--cyan); color: var(--bg); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 5vw 80px;
+    overflow: hidden;
+  }
+
+  /* animated grid */
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  /* glow orbs */
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0;
+  }
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: rgba(0,229,255,0.08);
+    top: -100px; left: -100px;
+    animation: float1 12s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: rgba(0,100,255,0.1);
+    bottom: 0; right: 5%;
+    animation: float2 15s ease-in-out infinite;
+  }
+  @keyframes float1 {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(40px, 60px); }
+  }
+  @keyframes float2 {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(-30px, -50px); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--cyan-dim);
+    color: var(--cyan);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    margin-bottom: 2rem;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cyan);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--cyan); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: var(--bg);
+    padding: 0.85rem 2.2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px var(--cyan-glow);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 0.85rem 2.2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .hero-stats {
+    position: absolute; bottom: 60px; right: 5vw; z-index: 2;
+    display: flex; gap: 2.5rem;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 5vw; position: relative; }
+
+  .section-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-tag::before {
+    content: '';
+    display: inline-block; width: 30px; height: 1px; background: var(--cyan);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 500px;
+    line-height: 1.8;
+  }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--bg2); }
+
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: rgba(0,229,255,0.04); }
+  .service-card:hover .service-icon { color: var(--cyan); transform: scale(1.1); }
+
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 2rem; margin-bottom: 1.25rem;
+    transition: transform 0.3s, color 0.3s;
+    color: var(--muted);
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+  .service-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+  .service-list {
+    margin-top: 1rem; list-style: none;
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .service-list li {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    color: var(--muted);
+  }
+
+  /* ─── WHY ─── */
+  .why { background: var(--bg); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .why-left .big-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 2rem;
+  }
+  .why-left .big-text em { font-style: normal; color: var(--cyan); }
+
+  .points { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+  .point {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    transition: border-color 0.2s;
+  }
+  .point:hover { border-color: var(--cyan); }
+  .point-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--cyan-dim);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cyan); font-size: 1rem;
+  }
+  .point-text strong {
+    display: block; font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;
+  }
+  .point-text span { font-size: 0.87rem; color: var(--muted); }
+
+  .terminal {
+    background: #060D1A;
+    border: 1px solid var(--border);
+    padding: 2rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 2;
+  }
+  .terminal-bar {
+    display: flex; gap: 6px; margin-bottom: 1.5rem;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; }
+  .dot-y { background: #FFBD2E; }
+  .dot-g { background: #28CA41; }
+
+  .term-line { color: #4A6080; }
+  .term-cmd { color: var(--cyan); }
+  .term-out { color: #7AE28C; }
+  .term-comment { color: #415060; }
+  .cursor {
+    display: inline-block; width: 8px; height: 1.2em;
+    background: var(--cyan); vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ─── PRICING ─── */
+  .pricing { background: var(--bg3); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 4rem;
+  }
+
+  .price-card {
+    background: var(--card);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .price-card.featured {
+    background: rgba(0,229,255,0.06);
+  }
+  .price-card.featured::before {
+    content: 'MOST POPULAR';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    background: var(--cyan); color: var(--bg);
+    font-size: 0.65rem; letter-spacing: 0.12em; font-weight: 700;
+    padding: 0.25rem 1rem;
+  }
+
+  .price-tier {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1rem;
+  }
+  .price-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem; font-weight: 800;
+    color: var(--white); line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .price-amount span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+  .price-desc { font-size: 0.87rem; color: var(--muted); margin-bottom: 2rem; }
+  .price-features { list-style: none; margin-bottom: 2rem; }
+  .price-features li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.88rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .price-features li::before {
+    content: '→';
+    color: var(--cyan); font-size: 0.75rem;
+  }
+  .price-btn {
+    width: 100%; padding: 0.85rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .price-btn:hover, .price-card.featured .price-btn {
+    background: var(--cyan); border-color: var(--cyan); color: var(--bg);
+  }
+
+  /* ─── PROCESS ─── */
+  .process { background: var(--bg2); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+  }
+  .step {
+    padding: 0 2rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+  .step-num {
+    width: 56px; height: 56px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cyan);
+    position: relative; z-index: 1;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .step:hover .step-num {
+    background: var(--cyan-dim);
+    border-color: var(--cyan);
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .step-desc { font-size: 0.85rem; color: var(--muted); }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    background: var(--bg);
+    text-align: center;
+    padding: 120px 5vw;
+  }
+  .contact-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .contact h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .contact h2 em { font-style: normal; color: var(--cyan); }
+  .contact p { color: var(--muted); font-size: 1.05rem; margin-bottom: 2.5rem; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 0.85rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #3A4A60; }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--cyan); }
+  .form-group select option { background: var(--bg); }
+
+  .form-submit {
+    background: var(--cyan);
+    color: var(--bg);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--cyan); }
+  .footer-tagline { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cyan); }
+  .footer-copy { font-size: 0.78rem; color: #2A3A50; }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2.4rem; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#">Yell<span>avu</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Get in Touch</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">AI-Powered Finance Intelligence</div>
+    <h1>
+      Smarter Finance.<br/>
+      <em>Faster Decisions.</em><br/>
+      Zero Manual Work.
+    </h1>
+    <p class="hero-sub">
+      Yellavu automates finance operations, builds intelligent dashboards, and deploys AI agents—so your team focuses on strategy, not spreadsheets.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book Free Audit →</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">80%</div>
+      <div class="stat-label">Time Saved on Reporting</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5×</div>
+      <div class="stat-label">Faster Month-End Close</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">₹0</div>
+      <div class="stat-label">Software Vendor Lock-In</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="services" id="services">
+  <div class="services-header fade-up">
+    <div>
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">End-to-End Finance<br/>Transformation</h2>
+    </div>
+    <p class="section-sub">From daily MIS reports to full AI workflow automation—we handle it all so your finance team can lead strategy.</p>
+  </div>
+
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <div class="service-title">Finance Automation</div>
+      <p class="service-desc">Replace slow, error-prone Excel workflows with Python-powered automation that runs itself.</p>
+      <ul class="service-list">
+        <li>MIS Automation</li>
+        <li>Bank Reconciliation</li>
+        <li>Month-End Close</li>
+        <li>Invoice Processing</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <div class="service-title">AI Agent Services</div>
+      <p class="service-desc">Deploy GPT-powered finance assistants, reporting bots, and SOP generators inside your workflows.</p>
+      <ul class="service-list">
+        <li>AI Finance Assistant</li>
+        <li>AI Reporting Bot</li>
+        <li>AI Email Automation</li>
+        <li>Variance Analysis</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-title">Power BI Dashboards</div>
+      <p class="service-desc">Real-time CFO dashboards, KPI trackers, and financial intelligence that update automatically.</p>
+      <ul class="service-list">
+        <li>CFO Dashboard</li>
+        <li>Cash Flow Tracker</li>
+        <li>Budget vs Actual</li>
+        <li>Sales Analytics</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗄️</div>
+      <div class="service-title">Data Engineering</div>
+      <p class="service-desc">SQL pipelines, data transformation, and clean financial models ready for forecasting.</p>
+      <ul class="service-list">
+        <li>SQL Reporting</li>
+        <li>Data Cleaning</li>
+        <li>Financial Modelling</li>
+        <li>KPI Automation</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <div class="service-title">Finance Consulting</div>
+      <p class="service-desc">Strategic advice on digital transformation, shared services, and automation road-mapping.</p>
+      <ul class="service-list">
+        <li>Process Redesign</li>
+        <li>Automation Strategy</li>
+        <li>FP&A Transformation</li>
+        <li>CFO Advisory</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <div class="service-title">Workshops & Training</div>
+      <p class="service-desc">Hands-on corporate training in Power BI, AI for Finance, and Python automation for finance teams.</p>
+      <ul class="service-list">
+        <li>Power BI Bootcamp</li>
+        <li>AI for Finance</li>
+        <li>Python Automation</li>
+        <li>Analytics Training</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY ── -->
+<section class="why" id="why">
+  <div class="section-tag fade-up">The Yellavu Difference</div>
+
+  <div class="why-grid">
+    <div class="why-left fade-up">
+      <p class="big-text">
+        Most consultants know <em>finance</em><br/>
+        or <em>technology</em>.<br/>
+        We speak both fluently.
+      </p>
+      <ul class="points">
+        <li class="point">
+          <span class="point-icon">🏦</span>
+          <div class="point-text">
+            <strong>Finance-First Thinking</strong>
+            <span>Solutions built around CFO and business outcomes, not just technical deliverables.</span>
+          </div>
+        </li>
+        <li class="point">
+          <span class="point-icon">⚙️</span>
+          <div class="point-text">
+            <strong>Full-Stack Automation</strong>
+            <span>Python, SQL, Power BI, AI agents—one partner handles it all end to end.</span>
+          </div>
+        </li>
+        <li class="point">
+          <span class="point-icon">🚀</span>
+          <div class="point-text">
+            <strong>Fast Turnaround</strong>
+            <span>Lean team means faster delivery, direct communication, zero bureaucracy.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="terminal fade-up">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+      </div>
+      <div class="term-comment"># Yellavu Automation Engine v1.0</div>
+      <br/>
+      <div class="term-line">$ <span class="term-cmd">yellavu run finance-audit --client Acme</span></div>
+      <div class="term-out">✓ Fetching GL data from ERP...</div>
+      <div class="term-out">✓ Running reconciliation engine...</div>
+      <div class="term-out">✓ Identifying 47 variance flags...</div>
+      <div class="term-out">✓ Generating Power BI report...</div>
+      <div class="term-out">✓ Drafting CFO summary via AI...</div>
+      <br/>
+      <div class="term-line">$ <span class="term-cmd">yellavu send --report monthly_mis --to cfo@acme.com</span></div>
+      <div class="term-out">✓ MIS report delivered. Time: 4.2s</div>
+      <div class="term-out">✓ Manual effort saved: 14 hours</div>
+      <br/>
+      <div class="term-line">$ <span class="term-cmd">_</span><span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section class="process" id="process">
+  <div style="text-align:center" class="fade-up">
+    <div class="section-tag" style="justify-content:center">How We Work</div>
+    <h2 class="section-title">From Discovery to<br/>Delivered Automation</h2>
+  </div>
+
+  <div class="steps fade-up">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Discovery Call</div>
+      <p class="step-desc">We understand your current pain points, tools, and reporting workflows.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Automation Audit</div>
+      <p class="step-desc">Free review of your existing processes to identify quick wins and full opportunities.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Solution Design</div>
+      <p class="step-desc">We propose a tailored automation roadmap with clear deliverables and timelines.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Build & Test</div>
+      <p class="step-desc">We build the solution—dashboards, bots, scripts—and test with real data.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-title">Deploy & Train</div>
+      <p class="step-desc">Handover with team training and full documentation. You own everything.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">06</div>
+      <div class="step-title">Monthly Support</div>
+      <p class="step-desc">Optional retainer for ongoing maintenance, improvements, and analytics support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="pricing" id="pricing">
+  <div style="text-align:center" class="fade-up">
+    <div class="section-tag" style="justify-content:center">Transparent Pricing</div>
+    <h2 class="section-title">Solutions for Every Stage</h2>
+    <p class="section-sub" style="margin:0 auto">No hidden charges. Flat pricing on projects; retainers available for ongoing support.</p>
+  </div>
+
+  <div class="pricing-grid fade-up">
+    <div class="price-card">
+      <div class="price-tier">Starter</div>
+      <div class="price-amount">₹15k <span>onwards</span></div>
+      <p class="price-desc">Perfect for startups and small teams needing one focused solution.</p>
+      <ul class="price-features">
+        <li>1 Power BI Dashboard</li>
+        <li>Excel / MIS Automation</li>
+        <li>Up to 3 KPIs automated</li>
+        <li>1-week delivery</li>
+        <li>1 month support included</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-tier">Growth</div>
+      <div class="price-amount">₹75k <span>onwards</span></div>
+      <p class="price-desc">For SMEs and finance teams ready for full automation + AI.</p>
+      <ul class="price-features">
+        <li>Full Finance Automation Suite</li>
+        <li>AI Finance Assistant</li>
+        <li>CFO Dashboard Package</li>
+        <li>SQL Data Pipeline</li>
+        <li>Team Training Session</li>
+        <li>3 months support</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+
+    <div class="price-card">
+      <div class="price-tier">Retainer</div>
+      <div class="price-amount">₹25k <span>/month</span></div>
+      <p class="price-desc">Ongoing analytics, reporting, and automation partner for your finance team.</p>
+      <ul class="price-features">
+        <li>Monthly MIS & dashboards</li>
+        <li>Continuous automation builds</li>
+        <li>AI agent management</li>
+        <li>CFO-ready reporting</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contact">
+  <div class="contact-inner fade-up">
+    <h2>Start Your<br/><em>Automation Journey</em></h2>
+    <p>Book a free 30-minute audit call. We'll map out exactly where automation can save your team the most time and money.</p>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Rahul Sharma" required />
+        </div>
+        <div class="form-group">
+          <label>Company / Organisation</label>
+          <input type="text" placeholder="Acme Pvt Ltd" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="rahul@acme.com" required />
+        </div>
+        <div class="form-group">
+          <label>Service Interested In</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Finance Automation</option>
+            <option>AI Agent / Workflow Bot</option>
+            <option>Power BI Dashboard</option>
+            <option>Data Engineering</option>
+            <option>Finance Consulting</option>
+            <option>Training & Workshops</option>
+            <option>Monthly Retainer</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tell us about your biggest challenge</label>
+        <textarea rows="4" placeholder="e.g. Our month-end close takes 5 days and most of it is manual Excel work..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>
+    <div class="footer-logo">Yell<span>avu</span></div>
+    <div class="footer-tagline">Smarter Finance. Faster Decisions.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#process">How It Works</a>
+    <a href="#contact">Contact</a>
+    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+  </div>
+  <div class="footer-copy">© 2025 Yellavu. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll animation observer
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#28CA41';
+    btn.style.color = '#050A14';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if(window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : '';
+    });
+  });
+</script>
+</body>
+</html>
