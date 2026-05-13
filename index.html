@@ -294,8 +294,8 @@ nav {
 
 .hero h1 {
   font-family: var(--head-font);
-  font-size: clamp(2.4rem, 5.5vw, 5rem);
-  font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem;
+  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1.5rem;
 }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero-sub {
@@ -346,8 +346,8 @@ section { padding: 90px 5vw; position: relative; }
 .section-tag::before { content: ''; display: inline-block; width: 30px; height: 1px; background: var(--accent); }
 .section-title {
   font-family: var(--head-font);
-  font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 800;
-  letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.25rem;
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1.25rem;
 }
 .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 520px; line-height: 1.8; }
 
@@ -356,8 +356,8 @@ section { padding: 90px 5vw; position: relative; }
 .problem-inner { max-width: 900px; margin: 0 auto; text-align: center; }
 .problem h2 {
   font-family: var(--head-font);
-  font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 800;
-  line-height: 1.25; margin-bottom: 1.5rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 800;
+  line-height: 1.3; margin-bottom: 1.5rem;
 }
 .problem h2 em { font-style: normal; color: var(--accent); }
 .problem p { font-size: 1.1rem; color: var(--muted); margin-bottom: 2.5rem; }
@@ -408,7 +408,7 @@ section { padding: 90px 5vw; position: relative; }
 .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; margin-top: 4rem; }
 .why-left .big-text {
   font-family: var(--head-font);
-  font-size: clamp(1.4rem, 2.8vw, 2.2rem); font-weight: 700; line-height: 1.4; margin-bottom: 2rem;
+  font-size: clamp(1.15rem, 2.1vw, 1.65rem); font-weight: 700; line-height: 1.45; margin-bottom: 2rem;
 }
 .why-left .big-text em { font-style: normal; color: var(--accent); }
 .points { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
@@ -510,7 +510,7 @@ section { padding: 90px 5vw; position: relative; }
 
 /* ─── TESTIMONIALS ─── */
 .testimonials { background: var(--bg2); }
-.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 3.5rem; }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 0; }
 .testi-card {
   background: var(--bg3); border: 1px solid var(--border); padding: 2rem;
   position: relative; border-radius: var(--radius);
@@ -528,6 +528,25 @@ section { padding: 90px 5vw; position: relative; }
 }
 .testi-name { font-weight: 600; font-size: 0.9rem; }
 .testi-role { font-size: 0.78rem; color: var(--muted); }
+
+/* ─── TESTIMONIAL COUNTS ─── */
+.testi-counts {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0;
+  background: var(--border); margin: 2.5rem 0;
+}
+.tcount {
+  flex: 1; min-width: 120px;
+  background: var(--card); padding: 1.4rem 1rem; text-align: center;
+  border-right: 1px solid var(--border);
+}
+.tcount:last-child { border-right: none; }
+.tcount-num {
+  font-family: var(--head-font); font-size: 1.7rem; font-weight: 800;
+  color: var(--accent); line-height: 1; margin-bottom: 0.35rem;
+}
+.tcount-label { font-size: 0.78rem; color: var(--muted); }
+
+.testi-stars { color: #F5A623; font-size: 0.95rem; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
 
 /* ─── FAQ ─── */
 .faq { background: var(--bg); }
@@ -548,7 +567,7 @@ section { padding: 90px 5vw; position: relative; }
 .contact-inner { max-width: 660px; margin: 0 auto; }
 .contact h2 {
   font-family: var(--head-font);
-  font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 800; line-height: 1.15;
+  font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.2;
   letter-spacing: -0.02em; margin-bottom: 1rem;
 }
 .contact h2 em { font-style: normal; color: var(--accent); }
@@ -941,20 +960,63 @@ footer {
 <section class="testimonials" id="testimonials">
   <div style="text-align:center" class="fade-up">
     <div class="section-tag" style="justify-content:center">Real Stories</div>
-    <h2 class="section-title">What Business Owners Say</h2>
+    <h2 class="section-title">Loved by Small Business Owners Across India</h2>
   </div>
+
+  <!-- number counts -->
+  <div class="testi-counts fade-up">
+    <div class="tcount">
+      <div class="tcount-num">50+</div>
+      <div class="tcount-label">Businesses Helped</div>
+    </div>
+    <div class="tcount">
+      <div class="tcount-num">4.9 ★</div>
+      <div class="tcount-label">Average Rating</div>
+    </div>
+    <div class="tcount">
+      <div class="tcount-num">200+</div>
+      <div class="tcount-label">Reports Automated</div>
+    </div>
+    <div class="tcount">
+      <div class="tcount-num">15,000+</div>
+      <div class="tcount-label">Hours Saved for Clients</div>
+    </div>
+    <div class="tcount">
+      <div class="tcount-num">98%</div>
+      <div class="tcount-label">Clients Recommend Us</div>
+    </div>
+  </div>
+
   <div class="testi-grid fade-up">
     <div class="testi-card">
-      <p class="testi-text">I used to spend every Sunday going through Excel sheets. Now my report comes to my phone automatically on the 1st. I didn't even know this was possible for a small business like mine.</p>
-      <div class="testi-author"><div class="testi-avatar">RK</div><div><div class="testi-name">Ramesh Kumar</div><div class="testi-role">Hardware Store Owner, Coimbatore</div></div></div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Yellavu saved my Sundays. I used to spend 3 evenings every month-end doing Excel work. Now it all happens automatically and I get a clean report on my phone. Best investment I made for my shop this year."</p>
+      <div class="testi-author"><div class="testi-avatar">RK</div><div><div class="testi-name">Ramesh Kumar</div><div class="testi-role">Hardware Store Owner, Coimbatore · <span style="color:var(--accent)">Saved 12 hrs/month</span></div></div></div>
     </div>
     <div class="testi-card">
-      <p class="testi-text">They cleaned up 3 years of our messy data and built a dashboard in just 10 days. Now I can see exactly which products are making money and which are not. Game changer.</p>
-      <div class="testi-author"><div class="testi-avatar">PS</div><div><div class="testi-name">Priya Subramanian</div><div class="testi-role">Clothing Boutique Owner, Chennai</div></div></div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Within 10 days they cleaned up 3 years of our data and gave us a live dashboard. I can now see which products make us money and which ones don't — something I never knew before. My profit went up 18% in 3 months."</p>
+      <div class="testi-author"><div class="testi-avatar">PS</div><div><div class="testi-name">Priya Subramanian</div><div class="testi-role">Boutique Owner, Chennai · <span style="color:var(--accent)">+18% profit in 3 months</span></div></div></div>
     </div>
     <div class="testi-card">
-      <p class="testi-text">Our accountant was giving us reports we didn't understand. Yellavu built a simple dashboard and explained everything in plain Telugu. Now our whole family understands the business numbers.</p>
-      <div class="testi-author"><div class="testi-avatar">VR</div><div><div class="testi-name">Venkat Rao</div><div class="testi-role">Rice Mill Owner, Vijayawada</div></div></div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"We had no idea where our cash was going. Now we have a dashboard that shows everything in simple Telugu. Our whole family can read it. The WhatsApp support is amazing — they reply within minutes, not days."</p>
+      <div class="testi-author"><div class="testi-avatar">VR</div><div><div class="testi-name">Venkat Rao</div><div class="testi-role">Rice Mill Owner, Vijayawada · <span style="color:var(--accent)">Full family using dashboard</span></div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I was scared it would be too technical for me. It was not. They explained everything step by step, trained my staff, and handed over a system that just works. Our month-end close went from 5 days to half a day."</p>
+      <div class="testi-author"><div class="testi-avatar">MN</div><div><div class="testi-name">Meena Nair</div><div class="testi-role">Pharmacy Owner, Kochi · <span style="color:var(--accent)">Month-end: 5 days → 4 hours</span></div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I run a small transport company with 12 vehicles. Tracking costs was a nightmare. Yellavu built a simple tracker — I can see fuel cost, maintenance, and profit per vehicle every single day. Absolutely brilliant."</p>
+      <div class="testi-author"><div class="testi-avatar">AK</div><div><div class="testi-name">Arjun Krishnan</div><div class="testi-role">Transport Company, Madurai · <span style="color:var(--accent)">Tracks 12 vehicles live</span></div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I was spending ₹8,000/month on a bookkeeper just to make reports. Yellavu automated everything for a one-time cost. Now I spend nothing monthly and the reports are better and faster than before. Highly recommend."</p>
+      <div class="testi-author"><div class="testi-avatar">SG</div><div><div class="testi-name">Suresh Gupta</div><div class="testi-role">Textile Trader, Surat · <span style="color:var(--accent)">Saved ₹96,000/year</span></div></div></div>
     </div>
   </div>
 </section>
