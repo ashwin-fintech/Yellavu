@@ -1,0 +1,34 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="pHJn7OZLnG0ENx8JJHYQ">
+    <mxGraphModel dx="261" dy="615" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-31" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Users" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-32" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Reports" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-33" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Transations" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Budgets" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-35" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Audit Logs" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Notifications" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-52" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Settings" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="q8GWZ1wtVEJU_PROQY6j-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Approvals" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="370" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

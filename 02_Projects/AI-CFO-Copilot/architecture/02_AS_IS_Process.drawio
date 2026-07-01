@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="pHJn7OZLnG0ENx8JJHYQ">
+    <mxGraphModel dx="348" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-41" edge="1" parent="1" source="5vH40S0XNCZhFg4fGmfN-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=none;strokeColor=#736CA8;fontColor=default;" target="5vH40S0XNCZhFg4fGmfN-32" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-31" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="SAP" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-42" edge="1" parent="1" source="5vH40S0XNCZhFg4fGmfN-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=none;strokeColor=#736CA8;fontColor=default;" target="5vH40S0XNCZhFg4fGmfN-33" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-32" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Automatic Import" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-43" edge="1" parent="1" source="5vH40S0XNCZhFg4fGmfN-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=none;strokeColor=#736CA8;fontColor=default;" target="5vH40S0XNCZhFg4fGmfN-34" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-33" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Validation" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-44" edge="1" parent="1" source="5vH40S0XNCZhFg4fGmfN-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=none;strokeColor=#736CA8;fontColor=default;" target="5vH40S0XNCZhFg4fGmfN-35" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Cleaning" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-45" edge="1" parent="1" source="5vH40S0XNCZhFg4fGmfN-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=none;strokeColor=#736CA8;fontColor=default;" target="5vH40S0XNCZhFg4fGmfN-36" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-35" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Standardization" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-46" edge="1" parent="1" source="5vH40S0XNCZhFg4fGmfN-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=none;strokeColor=#736CA8;fontColor=default;" target="5vH40S0XNCZhFg4fGmfN-37" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Consolidation" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-47" edge="1" parent="1" source="5vH40S0XNCZhFg4fGmfN-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=none;strokeColor=#736CA8;fontColor=default;" target="5vH40S0XNCZhFg4fGmfN-38" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-37" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="AI Insights" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-48" edge="1" parent="1" source="5vH40S0XNCZhFg4fGmfN-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=none;strokeColor=#736CA8;fontColor=default;" target="5vH40S0XNCZhFg4fGmfN-39" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Approval" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="5vH40S0XNCZhFg4fGmfN-39" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="CEO" vertex="1">
+          <mxGeometry height="60" width="120" x="294" y="740" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

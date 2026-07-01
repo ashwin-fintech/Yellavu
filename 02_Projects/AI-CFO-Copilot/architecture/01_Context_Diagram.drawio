@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="pHJn7OZLnG0ENx8JJHYQ">
+    <mxGraphModel dx="307" dy="724" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-5" edge="1" parent="1" source="l8OBM8TSa31vCME9Zg6j-1" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;strokeColor=#736CA8;labelBackgroundColor=none;fontColor=default;" target="l8OBM8TSa31vCME9Zg6j-4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="CFO" vertex="1">
+          <mxGeometry height="60" width="120" x="210" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-3" edge="1" parent="1" source="l8OBM8TSa31vCME9Zg6j-2" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;strokeColor=#736CA8;labelBackgroundColor=none;fontColor=default;" target="l8OBM8TSa31vCME9Zg6j-1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="CEO" vertex="1">
+          <mxGeometry height="60" width="120" x="210" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-19" edge="1" parent="1" source="l8OBM8TSa31vCME9Zg6j-4" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;strokeColor=#736CA8;labelBackgroundColor=none;fontColor=default;" target="l8OBM8TSa31vCME9Zg6j-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Finance Manage" vertex="1">
+          <mxGeometry height="60" width="120" x="210" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="AI CFO Copilot" vertex="1">
+          <mxGeometry height="60" width="220" x="160" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-15" connectable="0" parent="1" style="group;labelBackgroundColor=none;fontColor=#1A1A1A;" value="" vertex="1">
+          <mxGeometry height="100" width="299.05" x="130" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-7" parent="l8OBM8TSa31vCME9Zg6j-15" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="SAP" vertex="1">
+          <mxGeometry height="100" width="71.62874251497006" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-10" parent="l8OBM8TSa31vCME9Zg6j-15" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="CRM" vertex="1">
+          <mxGeometry height="100" width="71.62874251497006" x="75.62874251497007" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-11" parent="l8OBM8TSa31vCME9Zg6j-15" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Bank" vertex="1">
+          <mxGeometry height="100" width="71.62874251497006" x="152.21107784431138" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-12" parent="l8OBM8TSa31vCME9Zg6j-15" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;labelBackgroundColor=none;fillColor=#5D7F99;strokeColor=#D0CEE2;fontColor=#1A1A1A;" value="Budget" vertex="1">
+          <mxGeometry height="100" width="71.62874251497006" x="227.42125748502994" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-20" edge="1" parent="1" source="l8OBM8TSa31vCME9Zg6j-7" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;strokeColor=#736CA8;labelBackgroundColor=none;fontColor=default;" target="l8OBM8TSa31vCME9Zg6j-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-21" edge="1" parent="1" source="l8OBM8TSa31vCME9Zg6j-10" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;strokeColor=#736CA8;labelBackgroundColor=none;fontColor=default;" target="l8OBM8TSa31vCME9Zg6j-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-22" edge="1" parent="1" source="l8OBM8TSa31vCME9Zg6j-11" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;strokeColor=#736CA8;labelBackgroundColor=none;fontColor=default;" target="l8OBM8TSa31vCME9Zg6j-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l8OBM8TSa31vCME9Zg6j-23" edge="1" parent="1" source="l8OBM8TSa31vCME9Zg6j-12" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;startSize=8;endSize=8;strokeColor=#736CA8;labelBackgroundColor=none;fontColor=default;" target="l8OBM8TSa31vCME9Zg6j-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
